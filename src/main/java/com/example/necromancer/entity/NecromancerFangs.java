@@ -123,7 +123,7 @@ public class NecromancerFangs extends EvokerFangs {
 			level().addParticle(bone, getX() + (this.random.nextDouble() - 0.5) * 0.8, getY() + 0.1, getZ() + (this.random.nextDouble() - 0.5) * 0.8,
 					0.0, 0.15 + this.random.nextDouble() * 0.1, 0.0);
 		}
-		level().playLocalSound(getX(), getY(), getZ(), SoundEvents.BONE_BLOCK_BREAK, SoundSource.HOSTILE, 0.8F, 0.7F + this.random.nextFloat() * 0.3F, false);
+		SoundEvents.BONE_BLOCK.breakSound().ifPresent(s -> level().playLocalSound(getX(), getY(), getZ(), s.value(), SoundSource.HOSTILE, 0.8F, 0.7F + this.random.nextFloat() * 0.3F, false));
 		for (int i = 0; i < 14; i++) {
 			double a = i * (Math.PI * 2 / 14) + this.random.nextDouble() * 0.3;
 			double r = 0.3 + this.random.nextDouble() * 0.4;

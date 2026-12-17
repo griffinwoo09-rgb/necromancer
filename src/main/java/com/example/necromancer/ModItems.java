@@ -30,7 +30,7 @@ public final class ModItems {
 			CompoundTag data = new CompoundTag();
 			data.putString("Variant", variant.getSerializedName());
 			Item egg = new SpawnEggItem(new Item.Properties().setId(key)
-					.spawnEgg(ModEntities.NECROMANCER)
+					.spawns(ModEntities.NECROMANCER)
 					.component(DataComponents.ENTITY_DATA, TypedEntityData.of(ModEntities.NECROMANCER, data)));
 			SPAWN_EGGS.add(Registry.register(BuiltInRegistries.ITEM, key, egg));
 		}

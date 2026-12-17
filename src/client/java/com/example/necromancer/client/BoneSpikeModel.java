@@ -58,7 +58,7 @@ public class BoneSpikeModel extends EntityModel<NecromancerFangsRenderer.State> 
 		float out = rise * sink;
 		for (int i = 0; i < shards.length; i++) {
 			ModelPart shard = shards[i];
-			float stagger = Mth.clamp(rise * 1.3F - i * 0.1F, 0.0F, 1.0F) * sink; // the big one first, the rest a beat later
+			float stagger = Math.clamp(rise * 1.3F - i * 0.1F, 0.0F, 1.0F) * sink; // the big one first, the rest a beat later
 			shard.y += (1.0F - stagger) * 16.0F;                           // starts buried
 			float rattle = Mth.sin(p * 45.0F + i * 1.7F) * 0.06F * out * (1.0F - p);
 			shard.zRot += rattle;

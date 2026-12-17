@@ -2,7 +2,21 @@
 
 All notable changes to this mod. Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
-Requirements for every release: Minecraft 26.3, Fabric Loader 0.19.5 or newer, Fabric API, Java 25.
+Requirements: Minecraft 26.4.1 from 1.3.4 on (26.3 up to 1.3.3), Fabric Loader 0.19.5 or newer, Fabric API, Java 25.
+
+## [1.3.4] - 2026-12-17 — Minecraft 26.4.1
+
+Ported to Minecraft 26.4.1. No gameplay changes.
+
+### ⚠️ Upgrade notes
+- **Needs Minecraft 26.4.1** and Fabric API 0.169.5+26.4.1 or newer. It no longer runs on 26.3; stay on 1.3.3 for that.
+- Replace `necromancer-1.3.3-fabric-0.19.5.jar` with `necromancer-1.3.4-fabric-26.4.1.jar`. Worlds carry over.
+
+### Changed
+- Spawn eggs use 26.4's `Item.Properties.spawns` (1.3.3 crashed on startup on 26.4 because `spawnEgg` was removed).
+- Entity renderers are registered in 26.4's new client renderer registry.
+- The bone spike break sound uses 26.4's block sound sets.
+- Animation clamping uses Java's `Math.clamp`, since 26.4 removed `Mth.clamp`.
 
 ## [1.3.3] - 2026-11-22 — Fair fights
 

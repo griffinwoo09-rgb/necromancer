@@ -197,7 +197,7 @@ public class NecromancerModel extends EntityModel<NecromancerRenderState> {
 		// 1.1.0 subtracted this, pulling the spinning staff down into the skull.
 		staff.y += arc * 14.0F;
 		staff.x -= arc * 3.0F;
-		float spin = Mth.clamp((f - 0.15F) / 0.7F, 0.0F, 1.0F); // the staff leaves the hand before it starts to turn
+		float spin = Math.clamp((f - 0.15F) / 0.7F, 0.0F, 1.0F); // the staff leaves the hand before it starts to turn
 		staffBody.xRot = spin * spin * (3.0F - 2.0F * spin) * Mth.TWO_PI * 2.0F;
 		leftArm.xRot = -0.6F * arc;
 		leftArm.zRot = -1.1F * arc;
@@ -209,9 +209,9 @@ public class NecromancerModel extends EntityModel<NecromancerRenderState> {
 	 * whip it round to the right through the strike (0.6-0.75), follow through and recover.
 	 */
 	private void sweep(float t) {
-		float windup = Mth.clamp(t / 0.6F, 0.0F, 1.0F);
-		float strike = Mth.clamp((t - 0.6F) / 0.15F, 0.0F, 1.0F);
-		float recover = Mth.clamp((t - 0.8F) / 0.2F, 0.0F, 1.0F);
+		float windup = Math.clamp(t / 0.6F, 0.0F, 1.0F);
+		float strike = Math.clamp((t - 0.6F) / 0.15F, 0.0F, 1.0F);
+		float recover = Math.clamp((t - 0.8F) / 0.2F, 0.0F, 1.0F);
 		float in = Math.min(1.0F, t * 5.0F) * (1.0F - recover);   // blend in fast, out over the recovery
 		float swing = Mth.lerp(strike * strike * (3.0F - 2.0F * strike), -0.9F * windup, 1.1F);
 		rightArm.xRot = Mth.lerp(in, rightArm.xRot, -1.45F);
@@ -248,7 +248,7 @@ public class NecromancerModel extends EntityModel<NecromancerRenderState> {
 			case BOLT -> {
 				// staff levelled at the target like a wand, free hand cupped beside the orb gathering the skull,
 				// then a sharp recoil as it is released (the spell fires ~20 ticks in)
-				float recoil = Mth.clamp((s.castTime - 20.0F) / 3.0F, 0.0F, 1.0F) * Mth.clamp((26.0F - s.castTime) / 3.0F, 0.0F, 1.0F);
+				float recoil = Math.clamp((s.castTime - 20.0F) / 3.0F, 0.0F, 1.0F) * Math.clamp((26.0F - s.castTime) / 3.0F, 0.0F, 1.0F);
 				rArm = -1.55F + recoil * 0.45F;
 				rArmZ = 0.05F;
 				lArm = -1.35F + Mth.sin(age * 0.8F) * 0.1F + recoil * 0.3F;
@@ -275,8 +275,8 @@ public class NecromancerModel extends EntityModel<NecromancerRenderState> {
 			}
 			default -> {
 				// fangs: draw the staff back, then thrust it at the target with the orb tipped forward
-				float back = Mth.clamp(s.castTime / 8.0F, 0.0F, 1.0F);
-				float thrust = Mth.clamp((s.castTime - 8.0F) / 5.0F, 0.0F, 1.0F);
+				float back = Math.clamp(s.castTime / 8.0F, 0.0F, 1.0F);
+				float thrust = Math.clamp((s.castTime - 8.0F) / 5.0F, 0.0F, 1.0F);
 				rArm = Mth.lerp(thrust, Mth.lerp(back, -0.4F, 0.6F), -2.0F + pulse * 0.1F);
 				rArmZ = 0.1F;
 				lArm = -1.45F + Mth.cos(age * 0.6F) * 0.12F;
